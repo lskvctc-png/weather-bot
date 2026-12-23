@@ -1,3 +1,4 @@
+import time
 import requests
 from datetime import date, timedelta
 
@@ -15,10 +16,16 @@ CITIES = [
 end_date = date.today() - timedelta(days=2)
 start_date = end_date - timedelta(days=29)
 
-def fetch_json(url, params):
-    r = requests.get(url, params=params, timeout=30)
-    r.raise_for_status()
-    return r.json()
+def fetch_json(url, params, retries=3):
+    for attempt in range(1, retries + 1):
+        try:
+            r = requests.get(url, params=params, timeout=45)
+            r.raise_for_status()
+            return r.json()
+        except Exception as e:
+            if attempt == retries:
+                raise
+            time.sleep(3 * attempt)
 
 print(f"Backtest period: {start_date} to {end_date}\n")
 print(f"{'City':<16} | {'Days':>4} | {'MAE':>8} | {'Bias':>9} | {'Hit(±half)':>10}")
@@ -34,8 +41,14 @@ for c in CITIES:
         "temperature_unit": c["unit"],
         "timezone": c["tz"],
     }
-    actual = fetch_json("https://archive-api.open-meteo.com/v1/archive", common)
-    fc = fetch_json("https://historical-forecast-api.open-meteo.com/v1/forecast", common)
+    try:
+        actual = fetch_json("https://archive-api.open-meteo.com/v1/archive", common)
+        time.sleep(2)
+        fc = fetch_json("https://historical-forecast-api.open-meteo.com/v1/forecast", common)
+    except Exception as e:
+        print(f"{c['name']:<16} | {'ERR':>4} | {str(e)[:28]}")
+        time.sleep(3)
+        continue
 
     a_map = dict(zip(actual["daily"]["time"], actual["daily"]["temperature_2m_max"]))
     f_map = dict(zip(fc["daily"]["time"], fc["daily"]["temperature_2m_max"]))
@@ -54,11 +67,11 @@ for c in CITIES:
     n = len(diffs)
     if n == 0:
         print(f"{c['name']:<16} | {'0':>4} | {'N/A':>8} | {'N/A':>9} | {'N/A':>10}")
-        continue
+    else:
+        mae = sum(abs(x) for x in diffs) / n
+        bias = sum(diffs) / n
+        hit_rate = (hits / n) * 100
+        sym = "°F" if c["unit"] == "fahrenheit" else "°C"
+        print(f"{c['name']:<16} | {n:>4} | {mae:>6.2f}{sym} | {bias:>+7.2f}{sym} | {hit_rate:>9.1f}%")
 
-    mae = sum(abs(x) for x in diffs) / n
-    bias = sum(diffs) / n
-    hit_rate = (hits / n) * 100
-    sym = "°F" if c["unit"] == "fahrenheit" else "°C"
-
-    print(f"{c['name']:<16} | {n:>4} | {mae:>6.2f}{sym} | {bias:>+7.2f}{sym} | {hit_rate:>9.1f}%")
+    time.sleep(2)
