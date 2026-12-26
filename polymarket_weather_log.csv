@@ -1,7 +1,13 @@
-logged_at_hkt,city,target_date,event_slug,top_bucket,top_price_and_top3,status,error
-2026-12-26 18:42:41,NYC (KLGA),2026-12-26,,,,not_found,no_matching_event
-2026-12-26 18:42:41,London (EGLC),2026-12-26,,,,not_found,no_matching_event
-2026-12-26 18:42:41,Seoul (RKSI),2026-12-26,,,,not_found,no_matching_event
-2026-12-26 19:11:51,NYC (KLGA),2026-12-26,highest-temperature-in-nyc-on-december-26-2026,46°F to 47°F,0.565 (46°F to 47°F:0.565 | 48°F to 49°F:0.360 | 44°F to 45°F:0.048),ok,
-2026-12-26 19:11:51,London (EGLC),2026-12-26,highest-temperature-in-london-on-december-26-2026,13°C,0.930 (13°C:0.930 | 14°C:0.067 | 15°C:0.002),ok,
-2026-12-26 19:11:51,Seoul (RKSI),2026-12-26,highest-temperature-in-seoul-on-december-26-2026,-6°C,0.996 (-6°C:0.996 | -5°C:0.004 | -4°C:0.002),ok,
+logged_at_hkt,city,horizon,target_date,event_slug,top_bucket,top_price_and_top3,status,error
+2026-12-26 18:42:41,NYC (KLGA),legacy_D0,2026-12-26,,,,not_found,no_matching_event
+2026-12-26 18:42:41,London (EGLC),legacy_D0,2026-12-26,,,,not_found,no_matching_event
+2026-12-26 18:42:41,Seoul (RKSI),legacy_D0,2026-12-26,,,,not_found,no_matching_event
+2026-12-26 19:11:51,NYC (KLGA),legacy_D0,2026-12-26,highest-temperature-in-nyc-on-december-26-2026,46°F to 47°F,0.565 (46°F to 47°F:0.565 | 48°F to 49°F:0.360 | 44°F to 45°F:0.048),ok,
+2026-12-26 19:11:51,London (EGLC),legacy_D0,2026-12-26,highest-temperature-in-london-on-december-26-2026,13°C,0.930 (13°C:0.930 | 14°C:0.067 | 15°C:0.002),ok,
+2026-12-26 19:11:51,Seoul (RKSI),legacy_D0,2026-12-26,highest-temperature-in-seoul-on-december-26-2026,-6°C,0.996 (-6°C:0.996 | -5°C:0.004 | -4°C:0.002),ok,
+2026-12-26 20:36:50,NYC (KLGA),D0,2026-12-26,highest-temperature-in-nyc-on-december-26-2026,46°F to 47°F,0.585 (46°F to 47°F:0.585 | 48°F to 49°F:0.335 | 44°F to 45°F:0.055),ok,
+2026-12-26 20:36:50,NYC (KLGA),D1,2026-12-27,highest-temperature-in-nyc-on-december-27-2026,48°F to 49°F,0.530 (48°F to 49°F:0.530 | 46°F to 47°F:0.355 | 50°F to 51°F:0.085),ok,
+2026-12-26 20:36:50,London (EGLC),D0,2026-12-26,highest-temperature-in-london-on-december-26-2026,13°C,0.982 (13°C:0.982 | 14°C:0.015 | 15°C:0.002),ok,
+2026-12-26 20:36:50,London (EGLC),D1,2026-12-27,highest-temperature-in-london-on-december-27-2026,12°C,0.725 (12°C:0.725 | 11°C:0.135 | 13°C:0.134),ok,
+2026-12-26 20:36:50,Seoul (RKSI),D0,2026-12-26,highest-temperature-in-seoul-on-december-26-2026,-6°C,0.997 (-6°C:0.997 | -5°C:0.004 | -4°C:0.002),ok,
+2026-12-26 20:36:50,Seoul (RKSI),D1,2026-12-27,highest-temperature-in-seoul-on-december-27-2026,2°C,0.335 (2°C:0.335 | 1°C:0.255 | 3°C:0.185),ok,
