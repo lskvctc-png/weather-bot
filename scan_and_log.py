@@ -17,7 +17,7 @@ CITIES = [
         "lon": -73.8740,
         "unit": "fahrenheit",
         "tz": "America/New_York",
-        "pm_keys": ["new york", "nyc", "laguardia"],
+        "pm_slug_city": "nyc",
     },
     {
         "name": "London (EGLC)",
@@ -25,7 +25,7 @@ CITIES = [
         "lon": 0.0553,
         "unit": "celsius",
         "tz": "Europe/London",
-        "pm_keys": ["london"],
+        "pm_slug_city": "london",
     },
     {
         "name": "Seoul (RKSI)",
@@ -33,7 +33,7 @@ CITIES = [
         "lon": 126.4407,
         "unit": "celsius",
         "tz": "Asia/Seoul",
-        "pm_keys": ["seoul"],
+        "pm_slug_city": "seoul",
     },
 ]
 
@@ -85,77 +85,78 @@ def _parse_list_field(val):
     return []
 
 
+def _build_pm_slug(pm_slug_city: str, date_str: str) -> str:
+    # date_str 格式: YYYY-MM-DD -> december-26-2026
+    dt = datetime.strptime(date_str, "%Y-%m-%d")
+    month = dt.strftime("%B").lower()
+    day = dt.day  # 唔補零，例如 26、1、2
+    year = dt.year
+    return f"highest-temperature-in-{pm_slug_city}-on-{month}-{day}-{year}"
+
+
 def fetch_polymarket_snapshot(city: dict, target_date: str):
-    url = "https://gamma-api.polymarket.com/events"
-    params = {
-        "closed": "false",
-        "limit": 100,
-    }
-    try:
-        resp = SESSION.get(url, params=params, timeout=15)
-        resp.raise_for_status()
-        events = resp.json()
-        if not isinstance(events, list):
-            return "", "", "", "fail", "bad_payload"
+    if not target_date:
+        return "", "", "", "fail", "no_target_date"
 
-        matched_event = None
-        for ev in events:
-            title = str(ev.get("title", "")).lower()
-            slug = str(ev.get("slug", "")).lower()
-            hay = f"{title} {slug}"
-            if "temperature" not in hay and "temp" not in hay:
+    base_dt = datetime.strptime(target_date, "%Y-%m-%d")
+    # 優先查當日；搵唔到就試聽日
+    candidate_dates = [
+        target_date,
+        (base_dt + timedelta(days=1)).strftime("%Y-%m-%d"),
+    ]
+
+    last_err = "no_matching_event"
+    for d in candidate_dates:
+        slug = _build_pm_slug(city["pm_slug_city"], d)
+        url = f"https://gamma-api.polymarket.com/events/slug/{slug}"
+        try:
+            resp = SESSION.get(url, timeout=15)
+            if resp.status_code == 404:
+                last_err = f"404:{slug}"
                 continue
-            if not any(k in hay for k in city["pm_keys"]):
-                continue
-            if target_date and target_date not in hay:
-                # 仍保留作後備，優先揀含 target_date 嘅盤口
-                if matched_event is None:
-                    matched_event = ev
-                continue
-            matched_event = ev
-            break
-
-        if not matched_event:
-            return "", "", "", "not_found", "no_matching_event"
-
-        markets = matched_event.get("markets") or []
-        summary_items = []
-        top_outcome = ""
-        top_price = ""
-        best_p = -1.0
-
-        for m in markets:
-            q = str(m.get("groupItemTitle") or m.get("question") or "").strip()
-            outcomes = _parse_list_field(m.get("outcomes"))
-            prices = _parse_list_field(m.get("outcomePrices"))
-            yes_price = ""
-            if outcomes and prices:
-                for o, p in zip(outcomes, prices):
-                    if str(o).lower() == "yes":
-                        yes_price = str(p)
-                        break
-                if not yes_price:
-                    yes_price = str(prices[0])
-            try:
-                p_float = float(yes_price)
-                if p_float > best_p:
-                    best_p = p_float
-                    top_outcome = q
-                    top_price = f"{p_float:.3f}"
-                summary_items.append(f"{q}:{p_float:.3f}")
-            except Exception:
+            resp.raise_for_status()
+            ev = resp.json()
+            if not isinstance(ev, dict) or not ev.get("markets"):
+                last_err = "empty_markets"
                 continue
 
-        summary_items.sort(reverse=True)
-        top3 = " | ".join(summary_items[:3])
-        return str(matched_event.get("slug", "")), top_outcome, top_price + (f" ({top3})" if top3 else ""), "ok", ""
-    except requests.Timeout:
-        return "", "", "", "fail", "timeout"
-    except requests.HTTPError as e:
-        code = e.response.status_code if e.response is not None else "http"
-        return "", "", "", "fail", f"http_{code}"
-    except Exception as e:
-        return "", "", "", "fail", type(e).__name__.lower()
+            markets = ev.get("markets") or []
+            parsed_items = []
+            for m in markets:
+                q = str(m.get("groupItemTitle") or m.get("question") or "").strip()
+                outcomes = _parse_list_field(m.get("outcomes"))
+                prices = _parse_list_field(m.get("outcomePrices"))
+                yes_price = ""
+                if outcomes and prices:
+                    for o, p in zip(outcomes, prices):
+                        if str(o).lower() == "yes":
+                            yes_price = str(p)
+                            break
+                    if not yes_price:
+                        yes_price = str(prices[0])
+                try:
+                    p_float = float(yes_price)
+                    parsed_items.append((p_float, q))
+                except Exception:
+                    continue
+
+            if not parsed_items:
+                last_err = "no_prices"
+                continue
+
+            parsed_items.sort(key=lambda x: x[0], reverse=True)
+            top_p, top_bucket = parsed_items[0]
+            top3 = " | ".join([f"{q}:{p:.3f}" for p, q in parsed_items[:3]])
+            return slug, top_bucket, f"{top_p:.3f} ({top3})", "ok", ""
+        except requests.Timeout:
+            last_err = "timeout"
+        except requests.HTTPError as e:
+            code = e.response.status_code if e.response is not None else "http"
+            last_err = f"http_{code}"
+        except Exception as e:
+            last_err = type(e).__name__.lower()
+
+    return "", "", "", "not_found", last_err
 
 
 def ensure_csv_header(path: str):
@@ -254,7 +255,7 @@ def main():
                 pm_status,
                 pm_err,
             ])
-            print(f"[PM]   {city['name']} | {pm_status} | {slug or pm_err}")
+            print(f"[PM]   {city['name']} | {pm_status} | {slug or pm_err} | {top_bucket}")
 
             if idx < len(CITIES) - 1:
                 time.sleep(2)
