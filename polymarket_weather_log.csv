@@ -1,0 +1,4 @@
+logged_at_hkt,city,target_date,event_slug,top_bucket,top_price_and_top3,status,error
+2026-12-26 18:42:41,NYC (KLGA),2026-12-26,,,,not_found,no_matching_event
+2026-12-26 18:42:41,London (EGLC),2026-12-26,,,,not_found,no_matching_event
+2026-12-26 18:42:41,Seoul (RKSI),2026-12-26,,,,not_found,no_matching_event
