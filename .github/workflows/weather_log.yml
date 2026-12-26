@@ -16,7 +16,7 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - run: python scan_and_log.py
-      - run: python compare_forecast.py || true
+      - run: python test_models.py || true
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
