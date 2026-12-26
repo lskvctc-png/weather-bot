@@ -56,3 +56,6 @@ logged_at_hkt,city,target_date,temp_max,unit,status,error
 2026-12-26 09:51:21,NYC (KLGA),2026-12-25,58.1,F,ok,
 2026-12-26 09:51:21,London (EGLC),2026-12-26,13.0,C,ok,
 2026-12-26 09:51:21,Seoul (RKSI),2026-12-26,-4.3,C,ok,
+2026-12-26 15:49:45,NYC (KLGA),2026-12-26,43.4,F,ok,
+2026-12-26 15:49:45,London (EGLC),2026-12-26,13.2,C,ok,
+2026-12-26 15:49:45,Seoul (RKSI),2026-12-26,-4.7,C,ok,
