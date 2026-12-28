@@ -55,17 +55,19 @@ def load_latest_poly():
     latest = {}
     with open(POLY_CSV, "r", newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            key = (row.get("city", ""), row.get("target_date", ""))
+            clean_city = (row.get("city", "")).split("(")[0].strip()
+            key = (clean_city, row.get("target_date", ""))
+            raw_price = row.get("top_price") or row.get("price") or ""
             try:
-                price = float(row.get("price", ""))
+                price = float(raw_price)
             except ValueError:
                 continue
-            label = row.get("outcome") or row.get("bucket") or ""
+            label = row.get("top_bucket") or row.get("outcome") or row.get("bucket") or ""
             center = parse_bucket_center(label)
             if center is None:
                 continue
             cur = latest.get(key)
-            if cur is None or price > cur["price"]:
+            if cur is None or price >= cur["price"]:
                 latest[key] = {"label": label, "center": center, "price": price}
     return latest
 
