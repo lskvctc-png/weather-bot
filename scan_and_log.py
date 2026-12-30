@@ -97,24 +97,34 @@ def main():
     now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     poly_map = load_latest_poly()
     seen = existing_trade_keys()
+    print(f"[DIAG] loaded poly keys: {sorted(poly_map.keys())}")
 
     for c in CITIES:
         forecasts = fetch_models(c)
+        print(f"[DIAG] {c['name']} forecasts count: {len(forecasts)}")
         for fc in forecasts:
             ec, ic = fc["ecmwf"], fc["icon"]
             if ec is None or ic is None:
+                print(f"[SKIP] {c['name']} {fc['target_date']} missing model: ec={ec}, ic={ic}")
                 continue
             spread = abs(ec - ic)
             threshold = 1.0
             consensus = (ec + ic) / 2.0
-            pm = poly_map.get((c["name"], fc["target_date"]))
+            key_pm = (c["name"], fc["target_date"])
+            pm = poly_map.get(key_pm)
             if not pm:
+                print(f"[SKIP] {c['name']} {fc['target_date']} no poly match (key={key_pm})")
                 continue
             gap_buckets = abs(consensus - pm["center"])
-            # 粗略門檻：雙軌差 <= 1 單位、與 Polymarket 最高格差 >= 1、賠率 < 0.70
+            print(
+                f"[CHECK] {c['name']} {fc['target_date']} ({fc['horizon']}) "
+                f"ec={ec} ic={ic} spread={spread:.2f} consensus={consensus:.2f} "
+                f"pm={pm['label']}@{pm['price']} center={pm['center']} gap={gap_buckets:.2f}"
+            )
             if spread <= threshold and gap_buckets >= 1.0 and pm["price"] < 0.70:
                 key = (c["name"], fc["target_date"], fc["horizon"])
                 if key in seen:
+                    print(f"[SKIP] already in paper_trades: {key}")
                     continue
                 append_paper_trade({
                     "logged_at_utc": now_utc,
@@ -131,6 +141,8 @@ def main():
                     "pnl_usd": "",
                 })
                 seen.add(key)
+                print(f"[TRADE] appended: {key}")
+
 
 if __name__ == "__main__":
     main()
