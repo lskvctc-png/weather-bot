@@ -121,7 +121,7 @@ def main():
                 f"ec={ec} ic={ic} spread={spread:.2f} consensus={consensus:.2f} "
                 f"pm={pm['label']}@{pm['price']} center={pm['center']} gap={gap_buckets:.2f}"
             )
-            if spread <= threshold and gap_buckets >= 1.0 and pm["price"] < 0.70:
+            if spread <= 2.5 and gap_buckets >= 0.5 and pm["price"] < 0.99:
                 key = (c["name"], fc["target_date"], fc["horizon"])
                 if key in seen:
                     print(f"[SKIP] already in paper_trades: {key}")
