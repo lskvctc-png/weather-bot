@@ -12,6 +12,9 @@ CITIES = [
     {"name": "NYC", "station": "KLGA", "lat": 40.7769, "lon": -73.8740, "unit": "fahrenheit", "tz": "America/New_York"},
     {"name": "London", "station": "EGLC", "lat": 51.5053, "lon": 0.0553, "unit": "celsius", "tz": "Europe/London"},
     {"name": "Seoul", "station": "RKSI", "lat": 37.4602, "lon": 126.4407, "unit": "celsius", "tz": "Asia/Seoul"},
+    {"name": "Tokyo", "station": "RJTT", "lat": 35.5494, "lon": 139.7798, "unit": "celsius", "tz": "Asia/Tokyo"},
+    {"name": "Chicago", "station": "KORD", "lat": 41.9742, "lon": -87.9073, "unit": "fahrenheit", "tz": "America/Chicago"},
+    {"name": "Paris", "station": "LFPG", "lat": 49.0097, "lon": 2.5479, "unit": "celsius", "tz": "Europe/Paris"},
 ]
 
 def fetch_models(city):
