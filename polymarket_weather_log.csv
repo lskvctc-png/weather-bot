@@ -1,7 +1,13 @@
 logged_at_utc,city,horizon,target_date,slug,top_bucket,top_price,status
-2026-12-30 13:54:22,NYC (KLGA),D0,2026-12-30,highest-temperature-in-nyc-on-december-30-2026,44°F to 45°F,0.605,ok
-2026-12-30 13:54:22,NYC (KLGA),D1,2026-12-31,highest-temperature-in-nyc-on-december-31-2026,44°F to 45°F,0.635,ok
-2026-12-30 13:54:22,London (EGLC),D0,2026-12-30,highest-temperature-in-london-on-december-30-2026,12°C,0.997,ok
-2026-12-30 13:54:22,London (EGLC),D1,2026-12-31,highest-temperature-in-london-on-december-31-2026,8°C,0.675,ok
-2026-12-30 13:54:22,Seoul (RKSI),D0,2026-12-30,highest-temperature-in-seoul-on-december-30-2026,5°C,0.998,ok
-2026-12-30 13:54:22,Seoul (RKSI),D1,2026-12-31,highest-temperature-in-seoul-on-december-31-2026,3°C,0.450,ok
+2026-12-30 14:20:13,NYC (KLGA),D0,2026-12-30,highest-temperature-in-nyc-on-december-30-2026,44°F to 45°F,0.605,ok
+2026-12-30 14:20:13,NYC (KLGA),D1,2026-12-31,highest-temperature-in-nyc-on-december-31-2026,44°F to 45°F,0.635,ok
+2026-12-30 14:20:13,London (EGLC),D0,2026-12-30,highest-temperature-in-london-on-december-30-2026,12°C,0.996,ok
+2026-12-30 14:20:13,London (EGLC),D1,2026-12-31,highest-temperature-in-london-on-december-31-2026,8°C,0.685,ok
+2026-12-30 14:20:13,Seoul (RKSI),D0,2026-12-30,highest-temperature-in-seoul-on-december-30-2026,5°C,0.998,ok
+2026-12-30 14:20:13,Seoul (RKSI),D1,2026-12-31,highest-temperature-in-seoul-on-december-31-2026,3°C,0.450,ok
+2026-12-30 14:20:13,Tokyo (RJTT),D0,2026-12-30,highest-temperature-in-tokyo-on-december-30-2026,10°C,0.996,ok
+2026-12-30 14:20:13,Tokyo (RJTT),D1,2026-12-31,highest-temperature-in-tokyo-on-december-31-2026,9°C,0.385,ok
+2026-12-30 14:20:13,Chicago (KORD),D0,2026-12-30,highest-temperature-in-chicago-on-december-30-2026,42°F to 43°F,0.465,ok
+2026-12-30 14:20:13,Chicago (KORD),D1,2026-12-31,highest-temperature-in-chicago-on-december-31-2026,44°F to 45°F,0.355,ok
+2026-12-30 14:20:13,Paris (LFPG),D0,2026-12-30,highest-temperature-in-paris-on-december-30-2026,11°C,0.989,ok
+2026-12-30 14:20:13,Paris (LFPG),D1,2026-12-31,highest-temperature-in-paris-on-december-31-2026,8°C,0.705,ok
