@@ -21,6 +21,9 @@ CITIES = [
     {"city": "NYC (KLGA)", "slug_city": "nyc", "tz": "America/New_York"},
     {"city": "London (EGLC)", "slug_city": "london", "tz": "Europe/London"},
     {"city": "Seoul (RKSI)", "slug_city": "seoul", "tz": "Asia/Seoul"},
+    {"city": "Tokyo (RJTT)", "slug_city": "tokyo", "tz": "Asia/Tokyo"},
+    {"city": "Chicago (KORD)", "slug_city": "chicago", "tz": "America/Chicago"},
+    {"city": "Paris (LFPG)", "slug_city": "paris", "tz": "Europe/Paris"},
 ]
 
 
