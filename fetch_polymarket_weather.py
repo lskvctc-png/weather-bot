@@ -109,12 +109,9 @@ def main():
                 print(f"[PM ERR] {c['city']} {horizon} {target_date}: {e}")
 
     if rows_to_add:
-        with open(POLY_CSV, "a", newline="", encoding="utf-8") as f:
+        with open(POLY_CSV, "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=FIELDNAMES)
-            if not file_exists:
-                w.writeheader()
+            w.writeheader()
             w.writerows(rows_to_add)
-
-
 if __name__ == "__main__":
     main()
