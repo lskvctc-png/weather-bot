@@ -1,0 +1,4 @@
+logged_at_utc,city,target_date,horizon,ecmwf,icon,consensus,pm_leader,pm_price,stake_usd,status,pnl_usd
+2026-12-30 13:10:14,NYC,2026-12-30,D0,40.4,42.8,41.6,44°F to 45°F,0.66,10.0,PENDING,
+2026-12-30 13:10:14,London,2026-12-31,D1,6.9,7.7,7.3,8°C,0.67,10.0,PENDING,
+2026-12-30 13:10:14,Seoul,2026-12-31,D1,3.5,1.1,2.3,3°C,0.44,10.0,PENDING,
