@@ -38,3 +38,4 @@ logged_at_utc,city,target_date,horizon,ecmwf,icon,consensus,pm_leader,pm_price,s
 2027-01-02 07:48:35,NYC,2027-01-02,D0,41.1,41.0,41.05,42°F to 43°F,0.64,10.0,PENDING,
 2027-01-02 07:48:35,NYC,2027-01-03,D1,36.2,36.6,36.4,38°F to 39°F,0.56,10.0,PENDING,
 2027-01-02 07:48:35,Chicago,2027-01-03,D1,39.0,41.3,40.15,42°F to 43°F,0.61,10.0,PENDING,
+2027-01-02 13:41:23,Chicago,2027-01-02,D0,38.6,41.0,39.8,40°F to 41°F,0.59,10.0,PENDING,
