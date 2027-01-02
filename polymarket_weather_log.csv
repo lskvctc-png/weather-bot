@@ -1,13 +1,13 @@
 logged_at_utc,city,horizon,target_date,slug,top_bucket,top_price,status
-2027-01-02 01:51:49,NYC (KLGA),D0,2027-01-01,highest-temperature-in-nyc-on-january-1-2027,42°F to 43°F,1.000,ok
-2027-01-02 01:51:49,NYC (KLGA),D1,2027-01-02,highest-temperature-in-nyc-on-january-2-2027,42°F to 43°F,0.630,ok
-2027-01-02 01:51:49,London (EGLC),D0,2027-01-02,highest-temperature-in-london-on-january-2-2027,5°C,0.550,ok
-2027-01-02 01:51:49,London (EGLC),D1,2027-01-03,highest-temperature-in-london-on-january-3-2027,6°C,0.485,ok
-2027-01-02 01:51:49,Seoul (RKSI),D0,2027-01-02,highest-temperature-in-seoul-on-january-2-2027,-3°C,0.625,ok
-2027-01-02 01:51:49,Seoul (RKSI),D1,2027-01-03,highest-temperature-in-seoul-on-january-3-2027,-1°C,0.275,ok
-2027-01-02 01:51:49,Tokyo (RJTT),D0,2027-01-02,highest-temperature-in-tokyo-on-january-2-2027,11°C,0.615,ok
-2027-01-02 01:51:49,Tokyo (RJTT),D1,2027-01-03,highest-temperature-in-tokyo-on-january-3-2027,9°C,0.625,ok
-2027-01-02 01:51:49,Chicago (KORD),D0,2027-01-01,highest-temperature-in-chicago-on-january-1-2027,42°F to 43°F,0.997,ok
-2027-01-02 01:51:49,Chicago (KORD),D1,2027-01-02,highest-temperature-in-chicago-on-january-2-2027,40°F to 41°F,0.490,ok
-2027-01-02 01:51:49,Paris (LFPG),D0,2027-01-02,highest-temperature-in-paris-on-january-2-2027,7°C,0.645,ok
-2027-01-02 01:51:49,Paris (LFPG),D1,2027-01-03,highest-temperature-in-paris-on-january-3-2027,6°C,0.525,ok
+2027-01-02 07:48:34,NYC (KLGA),D0,2027-01-02,highest-temperature-in-nyc-on-january-2-2027,42°F to 43°F,0.640,ok
+2027-01-02 07:48:34,NYC (KLGA),D1,2027-01-03,highest-temperature-in-nyc-on-january-3-2027,38°F to 39°F,0.560,ok
+2027-01-02 07:48:34,London (EGLC),D0,2027-01-02,highest-temperature-in-london-on-january-2-2027,5°C,0.565,ok
+2027-01-02 07:48:34,London (EGLC),D1,2027-01-03,highest-temperature-in-london-on-january-3-2027,5°C,0.475,ok
+2027-01-02 07:48:34,Seoul (RKSI),D0,2027-01-02,highest-temperature-in-seoul-on-january-2-2027,-3°C,0.997,ok
+2027-01-02 07:48:34,Seoul (RKSI),D1,2027-01-03,highest-temperature-in-seoul-on-january-3-2027,-1°C,0.265,ok
+2027-01-02 07:48:34,Tokyo (RJTT),D0,2027-01-02,highest-temperature-in-tokyo-on-january-2-2027,10°C,0.994,ok
+2027-01-02 07:48:34,Tokyo (RJTT),D1,2027-01-03,highest-temperature-in-tokyo-on-january-3-2027,9°C,0.625,ok
+2027-01-02 07:48:34,Chicago (KORD),D0,2027-01-02,highest-temperature-in-chicago-on-january-2-2027,40°F to 41°F,0.540,ok
+2027-01-02 07:48:34,Chicago (KORD),D1,2027-01-03,highest-temperature-in-chicago-on-january-3-2027,42°F to 43°F,0.610,ok
+2027-01-02 07:48:34,Paris (LFPG),D0,2027-01-02,highest-temperature-in-paris-on-january-2-2027,7°C,0.640,ok
+2027-01-02 07:48:34,Paris (LFPG),D1,2027-01-03,highest-temperature-in-paris-on-january-3-2027,6°C,0.495,ok
